@@ -1,22 +1,47 @@
+class Person:
+    pass
 
-from task1 import Person, Student, GroupLeader
+class Student(Person):
+    pass
 
-student = Student("Vladyslav", "Radchuk", "IT-32")
-leader = GroupLeader("Olena", "Koval", "IT-32", "+380 67 000 00 00")
+class GroupLeader(Student):
+    pass
 
-print("Перевірка isinstance():")
-print("student, Person:", isinstance(student, Person))
-print("student, Student:", isinstance(student, Student))
-print("student, GroupLeader:", isinstance(student, GroupLeader))
-print("leader, Person:", isinstance(leader, Person))
-print("leader, Student:", isinstance(leader, Student))
-print("leader, GroupLeader:", isinstance(leader, GroupLeader))
+person = Person()
+student = Student()
+leader = GroupLeader()
 
-print("\nПеревірка issubclass():")
-print("Student, Person:", issubclass(Student, Person))
-print("GroupLeader, Person:", issubclass(GroupLeader, Person))
-print("GroupLeader, Student:", issubclass(GroupLeader, Student))
-print("Person, Student:", issubclass(Person, Student))
+print("Таблиця isinstance():")
+print(f"{'Об’єкт':<15} {'Person':<10} {'Student':<10} {'GroupLeader':<12}")
+print("-" * 50)
 
-print("\nПорядок пошуку методів:")
+for name, obj in [
+    ("person", person),
+    ("student", student),
+    ("leader", leader)
+]:
+    print(
+        f"{name:<15} "
+        f"{str(isinstance(obj, Person)):<10} "
+        f"{str(isinstance(obj, Student)):<10} "
+        f"{str(isinstance(obj, GroupLeader)):<12}"
+    )
+
+print("\nТаблиця issubclass():")
+print(f"{'Клас':<15} {'Person':<10} {'Student':<10} {'GroupLeader':<12}")
+print("-" * 50)
+
+for name, cls in [
+    ("Person", Person),
+    ("Student", Student),
+    ("GroupLeader", GroupLeader)
+]:
+    print(
+        f"{name:<15} "
+        f"{str(issubclass(cls, Person)):<10} "
+        f"{str(issubclass(cls, Student)):<10} "
+        f"{str(issubclass(cls, GroupLeader)):<12}"
+    )
+
+print("\nПорядок пошуку методів GroupLeader:")
 print(GroupLeader.__mro__)

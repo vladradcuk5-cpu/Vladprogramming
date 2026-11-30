@@ -1,4 +1,3 @@
-
 class Person:
     def __init__(self, name, surname):
         self.name = name
@@ -6,7 +5,6 @@ class Person:
 
     def describe(self):
         return f"{self.name} {self.surname}"
-
 
 class Student(Person):
     def __init__(self, name, surname, group):
@@ -16,7 +14,6 @@ class Student(Person):
     def describe(self):
         return f"{super().describe()}, {self.group}"
 
-
 class GroupLeader(Student):
     def __init__(self, name, surname, group, phone):
         super().__init__(name, surname, group)
@@ -25,9 +22,14 @@ class GroupLeader(Student):
     def describe(self):
         return f"{super().describe()}, group leader, {self.phone}"
 
-
 student = Student("Vladyslav", "Radchuk", "IT-32")
-leader = GroupLeader("Olena", "Koval", "IT-32", "+380 67 000 00 00")
+
+leader = GroupLeader(
+    "Olena",
+    "Koval",
+    "IT-32",
+    "+380 67 000 00 00"
+)
 
 print(student.describe())
 print(leader.describe())
